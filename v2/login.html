@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вхід у систему</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f3f5f8; margin: 0; }
+  .card { max-width: 360px; margin: 60px auto; background: #fff; padding: 24px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+  h1 { font-size: 22px; margin-top: 0;  }
+  label { display: block; margin-top: 12px; font-size: 14px; }
+  input { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; border: 1px solid #999; border-radius: 4px; }
+  .error { color: #c62828; min-height: 20px; font-size: 14px; margin: 10px 0 0; }
+  .primary-action { margin-top: 12px; padding: 10px 18px; background: #1565c0; color: #fff; border: 0; border-radius: 4px; font-size: 15px; cursor: pointer;  }
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>Вхід у систему</h1>
+  <form id="auth-form" novalidate>
+    <label for="user-mail">Електронна пошта</label>
+    <input id="user-mail"  type="email">
+    <label for="user-secret">Пароль</label>
+    <input id="user-secret"  type="password">
+    <p id="msg-box"  class="error" role="alert"></p>
+    <div class="actions"><button id="btn-enter" type="submit" class="primary-action">Увійти</button></div>
+  </form>
+</main>
+<script>
+  document.getElementById('auth-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = document.getElementById('user-mail').value;
+    var pass = document.getElementById('user-secret').value;
+    var err = document.getElementById('msg-box');
+    if (!pass) { err.textContent = 'Обов’язкове поле'; return; }
+    if (pass.length < 8 || pass.length > 20) { err.textContent = 'Пароль має бути від 8 до 20 символів'; return; }
+    if (!/\d/.test(pass)) { err.textContent = 'Пароль має містити хоча б одну цифру'; return; }
+    if (email === 'student@example.com' && pass === 'Qwerty123') { location.href = 'dashboard.html'; return; }
+    err.textContent = 'Невірний email або пароль';
+  });
+</script>
+</body>
+</html>
